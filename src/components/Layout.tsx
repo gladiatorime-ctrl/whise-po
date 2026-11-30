@@ -151,7 +151,10 @@ export default function Layout() {
           <Santa />
         </>
       )}
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+      <header
+        className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur"
+        style={{ paddingTop: SAFE_TOP }}
+      >
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex h-16 items-center gap-3">
             <Link to="/" className="flex shrink-0 items-center gap-2" aria-label={t('nav.home')}>
@@ -218,7 +221,7 @@ export default function Layout() {
                   )}
                 </div>
               ) : (
-                <Button size="sm" asChild>
+                <Button size="sm" asChild className="hidden sm:inline-flex">
                   <Link to="/auth">{t('nav.login')}</Link>
                 </Button>
               )}
@@ -235,7 +238,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="flex-1 pb-16 md:pb-0">
+      <main className="flex-1 pb-20 md:pb-0">
         <Outlet />
       </main>
 
@@ -248,7 +251,7 @@ export default function Layout() {
 
       <nav
         className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur md:hidden"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        style={{ paddingBottom: SAFE_BOTTOM }}
         aria-label={t('nav.main')}
       >
         <div
@@ -278,6 +281,10 @@ export default function Layout() {
     </div>
   )
 }
+
+// env() в старых Android WebView не работает; Capacitor кладёт отступы в --safe-area-inset-*
+const SAFE_TOP = 'max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))'
+const SAFE_BOTTOM = 'max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))'
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
   `px-2 py-1.5 rounded-md transition-colors hover:text-primary ${
