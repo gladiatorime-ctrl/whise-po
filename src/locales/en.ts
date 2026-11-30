@@ -179,6 +179,19 @@ const en: Record<Key, string> = {
   'pe.saveErr': 'Could not save',
   'pe.createBtn': 'Create product',
   'pe.saveBtn': 'Save',
+
+  'shopPage.products': 'Shop products',
+  'shopPage.empty': 'No products in this shop yet',
+  'shopPage.notFound': 'Shop not found',
+  'sp.statTotal': 'Total products',
+  'sp.statPublished': 'In catalog',
+  'sp.statDrafts': 'Drafts',
+  'sp.viewShop': 'Shop page',
+  'sp.inCatalog': 'In catalog',
+  'sp.toggleFail': 'Could not change status',
+  'shop.secMain': 'Basics',
+  'shop.secContacts': 'Contacts for buyers',
+  'shop.viewPublic': 'How buyers see it',
 }
 
 export default en

@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#FFF8F0",
-  "theme_color": "#0F766E",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "categories": ["shopping", "business"],
   "icons": [
     { "src": "/icons/icon-48.png",  "sizes": "48x48",   "type": "image/png" },

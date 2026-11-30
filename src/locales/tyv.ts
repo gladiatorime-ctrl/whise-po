@@ -183,6 +183,19 @@ const tyv: Record<Key, string> = {
   'pe.saveErr': 'Шыгжаарынга алдаа',
   'pe.createBtn': 'Чүүл тургузар',
   'pe.saveBtn': 'Шыгжаар',
+
+  'shopPage.products': 'Садыгның чүүлдери',
+  'shopPage.empty': 'Садыкта чүүл одоо чок',
+  'shopPage.notFound': 'Садыг тывылбаан',
+  'sp.statTotal': 'Бүгү чүүл',
+  'sp.statPublished': 'Каталогта',
+  'sp.statDrafts': 'Черновиктер',
+  'sp.viewShop': 'Садыгның арыны',
+  'sp.inCatalog': 'Каталогта',
+  'sp.toggleFail': 'Статусту өскертип шыдаваан',
+  'shop.secMain': 'Кол',
+  'shop.secContacts': 'Садыглап алыкчыларга харылзаа',
+  'shop.viewPublic': 'Садыглап алыкчылар кандыг көрүрүн',
 }
 
 export default tyv

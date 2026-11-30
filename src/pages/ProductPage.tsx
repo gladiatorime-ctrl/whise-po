@@ -208,7 +208,9 @@ export default function ProductPage() {
           {product.shops && (
             <div className="space-y-2 rounded-2xl border p-4">
               <div className="flex items-center gap-2 font-semibold">
-                {product.shops.name}
+                <Link to={`/shop/${product.shops.id}`} className="hover:underline">
+                  {product.shops.name}
+                </Link>
                 {product.shops.verified && (
                   <Badge className="gap-1">
                     <ShieldCheck className="h-3 w-3" /> {t('product.verifiedShop')}

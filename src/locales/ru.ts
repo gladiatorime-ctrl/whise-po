@@ -189,6 +189,19 @@ const ru = {
   'pe.saveErr': 'Ошибка сохранения',
   'pe.createBtn': 'Создать товар',
   'pe.saveBtn': 'Сохранить',
+
+  'shopPage.products': 'Товары магазина',
+  'shopPage.empty': 'В магазине пока нет товаров',
+  'shopPage.notFound': 'Магазин не найден',
+  'sp.statTotal': 'Всего товаров',
+  'sp.statPublished': 'В каталоге',
+  'sp.statDrafts': 'Черновики',
+  'sp.viewShop': 'Страница магазина',
+  'sp.inCatalog': 'В каталоге',
+  'sp.toggleFail': 'Не удалось изменить статус',
+  'shop.secMain': 'Основное',
+  'shop.secContacts': 'Контакты для покупателей',
+  'shop.viewPublic': 'Как видят покупатели',
 } as const
 
 export type Key = keyof typeof ru
