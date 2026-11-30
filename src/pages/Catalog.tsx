@@ -48,6 +48,8 @@ export default function Catalog() {
   const gender = params.get('gender') ?? 'all'
   const season = params.get('season') ?? 'all'
   const maxPrice = params.get('maxPrice') ?? ''
+  const city = params.get('city') ?? ''
+  const [cities, setCities] = useState<string[]>([])
 
   const [qInput, setQInput] = useState(q)
 
@@ -70,23 +72,54 @@ export default function Catalog() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [qInput])
 
+  // Список городов, где есть магазины
+  useEffect(() => {
+    supabase
+      .from('shops')
+      .select('city')
+      .not('city', 'is', null)
+      .then(({ data }) => {
+        const list = Array.from(new Set((data ?? []).map((r) => (r.city as string).trim()).filter(Boolean)))
+        list.sort((a, b) => a.localeCompare(b, 'ru'))
+        setCities(list)
+      })
+  }, [])
+
+  // Запоминаем выбранный город и подставляем его при следующем заходе
+  useEffect(() => {
+    try {
+      if (city) localStorage.setItem('nalichie.city', city)
+      else if (!params.has('city')) {
+        const saved = localStorage.getItem('nalichie.city')
+        if (saved) setParam('city', saved)
+      }
+    } catch {
+      /* хранилище недоступно — не страшно */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city])
+
   useEffect(() => {
     setLoading(true)
     let query = supabase
       .from('products')
-      .select('*, shops(name, verified), product_photos(id, url, position), product_sizes(size, qty)')
+      .select(
+        (city ? '*, shops!inner(name, verified, city)' : '*, shops(name, verified, city)') +
+          ', product_photos(id, url, position), product_sizes(size, qty)'
+      )
       .order('created_at', { ascending: false })
 
     if (q) query = query.ilike('title', `%${q}%`)
     if (gender !== 'all') query = query.eq('gender', gender)
     if (season !== 'all') query = query.eq('season', season)
     if (maxPrice) query = query.lte('price', Number(maxPrice))
+    if (city) query = query.eq('shops.city', city)
 
     query.then(({ data }) => {
       setProducts((data as Product[]) ?? [])
       setLoading(false)
     })
-  }, [q, gender, season, maxPrice, user])
+  }, [q, gender, season, maxPrice, city, user])
 
   useEffect(() => {
     if (!user) {
@@ -111,13 +144,14 @@ export default function Catalog() {
     () =>
       (gender !== 'all' ? 1 : 0) +
       (season !== 'all' ? 1 : 0) +
-      (maxPrice ? 1 : 0),
-    [gender, season, maxPrice]
+      (maxPrice ? 1 : 0) +
+      (city ? 1 : 0),
+    [gender, season, maxPrice, city]
   )
 
   const resetFilters = () => {
     const next = new URLSearchParams(params)
-    ;['gender', 'season', 'maxPrice'].forEach((k) => next.delete(k))
+    ;['gender', 'season', 'maxPrice', 'city'].forEach((k) => next.delete(k))
     setParams(next, { replace: true })
   }
 
@@ -182,6 +216,32 @@ export default function Catalog() {
         {/* Панель фильтров: сезон и цена */}
         {filtersOpen && (
           <div className="space-y-3 pb-2 pt-1">
+            {cities.length > 0 && (
+              <div>
+                <div className="mb-1.5 text-xs font-medium text-muted-foreground">{t('catalog.city')}</div>
+                <select
+                  value={city}
+                  onChange={(e) => {
+                    const v = e.target.value
+                    try {
+                      if (!v) localStorage.removeItem('nalichie.city')
+                    } catch {
+                      /* ignore */
+                    }
+                    setParam('city', v)
+                  }}
+                  aria-label={t('catalog.city')}
+                  className="h-10 w-full max-w-xs rounded-md border border-input bg-background px-3 text-sm"
+                >
+                  <option value="">{t('catalog.allCities')}</option>
+                  {cities.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div>
               <div className="mb-1.5 text-xs font-medium text-muted-foreground">{t('f.season')}</div>
               <div className="flex flex-wrap gap-2">

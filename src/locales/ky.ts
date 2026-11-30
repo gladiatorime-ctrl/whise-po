@@ -193,6 +193,13 @@ const ky: Record<Key, string> = {
   'shop.secMain': 'Негизги',
   'shop.secContacts': 'Сатып алуучулар үчүн байланыштар',
   'shop.viewPublic': 'Сатып алуучулар кандай көрөт',
+  'shop.city': 'Шаар',
+  'shop.cityPh': 'Мисалы, Бишкек',
+  'shop.secSocial': 'Социалдык тармактар жана сайт',
+  'shop.socialHelp': 'Шилтеме же @ат жазсаңыз болот',
+  'shop.website': 'Сайт',
+  'catalog.city': 'Шаар',
+  'catalog.allCities': 'Бардык шаарлар',
 }
 
 export default ky

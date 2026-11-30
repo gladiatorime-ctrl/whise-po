@@ -193,6 +193,13 @@ const uz: Record<Key, string> = {
   'shop.secMain': 'Asosiy',
   'shop.secContacts': 'Xaridorlar uchun kontaktlar',
   'shop.viewPublic': "Xaridorlar qanday ko'radi",
+  'shop.city': 'Shahar',
+  'shop.cityPh': 'Masalan, Toshkent',
+  'shop.secSocial': 'Ijtimoiy tarmoqlar va sayt',
+  'shop.socialHelp': 'Havola yoki @nom kiritish mumkin',
+  'shop.website': 'Sayt',
+  'catalog.city': 'Shahar',
+  'catalog.allCities': 'Barcha shaharlar',
 }
 
 export default uz

@@ -20,6 +20,11 @@ export default function SellerShop() {
   const [address, setAddress] = useState('')
   const [phone, setPhone] = useState('')
   const [maxUrl, setMaxUrl] = useState('')
+  const [city, setCity] = useState('')
+  const [telegram, setTelegram] = useState('')
+  const [vk, setVk] = useState('')
+  const [instagram, setInstagram] = useState('')
+  const [website, setWebsite] = useState('')
   const [about, setAbout] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -38,6 +43,11 @@ export default function SellerShop() {
           setAddress(s.address ?? '')
           setPhone(s.phone ?? '')
           setMaxUrl(s.max_url ?? '')
+          setCity(s.city ?? '')
+          setTelegram(s.telegram ?? '')
+          setVk(s.vk ?? '')
+          setInstagram(s.instagram ?? '')
+          setWebsite(s.website ?? '')
           setAbout(s.about ?? '')
         }
         setLoading(false)
@@ -58,6 +68,11 @@ export default function SellerShop() {
       address: address.trim() || null,
       phone: phone.trim() || null,
       max_url: maxUrl.trim() || null,
+      city: city.trim() || null,
+      telegram: telegram.trim() || null,
+      vk: vk.trim() || null,
+      instagram: instagram.trim() || null,
+      website: website.trim() || null,
       about: about.trim() || null,
     }
     const { error } = shop
@@ -161,6 +176,10 @@ export default function SellerShop() {
         <section className="space-y-4 rounded-2xl border bg-card p-5 md:p-6">
           <h2 className="font-semibold">{t('shop.secContacts')}</h2>
           <div className="space-y-1.5">
+            <Label htmlFor="shop-city">{t('shop.city')}</Label>
+            <Input id="shop-city" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t('shop.cityPh')} />
+          </div>
+          <div className="space-y-1.5">
             <Label htmlFor="shop-address">{t('shop.address')}</Label>
             <Input id="shop-address" value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t('shop.addressPh')} />
           </div>
@@ -181,6 +200,29 @@ export default function SellerShop() {
             </div>
           </div>
           <p className="text-xs text-muted-foreground">{t('shop.maxHelp')}</p>
+        </section>
+
+        <section className="space-y-4 rounded-2xl border bg-card p-5 md:p-6">
+          <h2 className="font-semibold">{t('shop.secSocial')}</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="shop-tg">Telegram</Label>
+              <Input id="shop-tg" value={telegram} onChange={(e) => setTelegram(e.target.value)} placeholder="@shop_name" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="shop-vk">VK</Label>
+              <Input id="shop-vk" value={vk} onChange={(e) => setVk(e.target.value)} placeholder="vk.com/shop_name" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="shop-ig">Instagram</Label>
+              <Input id="shop-ig" value={instagram} onChange={(e) => setInstagram(e.target.value)} placeholder="@shop_name" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="shop-site">{t('shop.website')}</Label>
+              <Input id="shop-site" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="example.com" inputMode="url" />
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground">{t('shop.socialHelp')}</p>
         </section>
 
         <Button type="submit" size="lg" disabled={busy} className="w-full sm:w-auto">

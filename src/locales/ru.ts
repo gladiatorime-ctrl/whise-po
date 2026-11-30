@@ -202,6 +202,13 @@ const ru = {
   'shop.secMain': 'Основное',
   'shop.secContacts': 'Контакты для покупателей',
   'shop.viewPublic': 'Как видят покупатели',
+  'shop.city': 'Город',
+  'shop.cityPh': 'Например, Москва',
+  'shop.secSocial': 'Соцсети и сайт',
+  'shop.socialHelp': 'Можно указать ссылку или @имя',
+  'shop.website': 'Сайт',
+  'catalog.city': 'Город',
+  'catalog.allCities': 'Все города',
 } as const
 
 export type Key = keyof typeof ru

@@ -6,6 +6,7 @@ import { useI18n } from '@/lib/i18n'
 import { supabase } from '@/lib/supabase'
 import ProductCard from '@/components/ProductCard'
 import { Button } from '@/components/ui/button'
+import SocialLinks from '@/components/SocialLinks'
 import type { Product, Shop } from '@/types'
 
 /** Публичная страница магазина: визитка и все опубликованные товары. */
@@ -99,11 +100,13 @@ export default function ShopPage() {
               )}
             </div>
             {shop.about && <p className="max-w-2xl text-sm text-muted-foreground">{shop.about}</p>}
-            {shop.address && (
+            {(shop.city || shop.address) && (
               <div className="flex items-center gap-2 text-sm">
-                <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" /> {shop.address}
+                <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
+                {[shop.city, shop.address].filter(Boolean).join(', ')}
               </div>
             )}
+            <SocialLinks shop={shop} />
           </div>
           {(maxUrl || digits) && (
             <div className="flex flex-col gap-2 sm:flex-row md:flex-col lg:flex-row">

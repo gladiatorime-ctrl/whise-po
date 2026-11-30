@@ -192,6 +192,13 @@ const en: Record<Key, string> = {
   'shop.secMain': 'Basics',
   'shop.secContacts': 'Contacts for buyers',
   'shop.viewPublic': 'How buyers see it',
+  'shop.city': 'City',
+  'shop.cityPh': 'e.g. Moscow',
+  'shop.secSocial': 'Social networks and website',
+  'shop.socialHelp': 'You can paste a link or @username',
+  'shop.website': 'Website',
+  'catalog.city': 'City',
+  'catalog.allCities': 'All cities',
 }
 
 export default en

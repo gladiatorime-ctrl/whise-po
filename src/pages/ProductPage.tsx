@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
+import SocialLinks from '@/components/SocialLinks'
 import type { Product } from '@/types'
 
 export default function ProductPage() {
@@ -218,9 +219,10 @@ export default function ProductPage() {
                 )}
               </div>
               {product.shops.about && <p className="text-sm text-muted-foreground">{product.shops.about}</p>}
-              {product.shops.address && (
+              {(product.shops.city || product.shops.address) && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="h-4 w-4" /> {product.shops.address}
+                  <MapPin className="h-4 w-4" />
+                  {[product.shops.city, product.shops.address].filter(Boolean).join(', ')}
                 </div>
               )}
               {product.shops.phone && (
@@ -228,6 +230,7 @@ export default function ProductPage() {
                   <Phone className="h-4 w-4" /> {product.shops.phone}
                 </div>
               )}
+              <SocialLinks shop={product.shops} />
             </div>
           )}
 
