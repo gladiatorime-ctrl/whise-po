@@ -180,6 +180,19 @@ const kk: Record<Key, string> = {
   'pe.saveErr': 'Сақтау қатесі',
   'pe.createBtn': 'Тауар жасау',
   'pe.saveBtn': 'Сақтау',
+
+  'shopPage.products': 'Дүкен тауарлары',
+  'shopPage.empty': 'Дүкенде әзірге тауар жоқ',
+  'shopPage.notFound': 'Дүкен табылмады',
+  'sp.statTotal': 'Барлық тауар',
+  'sp.statPublished': 'Каталогта',
+  'sp.statDrafts': 'Қолжазбалар',
+  'sp.viewShop': 'Дүкен беті',
+  'sp.inCatalog': 'Каталогта',
+  'sp.toggleFail': 'Күйді өзгерту мүмкін болмады',
+  'shop.secMain': 'Негізгі',
+  'shop.secContacts': 'Сатып алушыларға арналған байланыс',
+  'shop.viewPublic': 'Сатып алушылар қалай көреді',
 }
 
 export default kk

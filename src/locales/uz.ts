@@ -180,6 +180,19 @@ const uz: Record<Key, string> = {
   'pe.saveErr': 'Saqlashda xato',
   'pe.createBtn': 'Tovar yaratish',
   'pe.saveBtn': 'Saqlash',
+
+  'shopPage.products': "Do'kon mahsulotlari",
+  'shopPage.empty': "Do'konda hozircha mahsulot yo'q",
+  'shopPage.notFound': "Do'kon topilmadi",
+  'sp.statTotal': 'Jami mahsulotlar',
+  'sp.statPublished': 'Katalogda',
+  'sp.statDrafts': 'Qoralamalar',
+  'sp.viewShop': "Do'kon sahifasi",
+  'sp.inCatalog': 'Katalogda',
+  'sp.toggleFail': "Holatni o'zgartirib bo'lmadi",
+  'shop.secMain': 'Asosiy',
+  'shop.secContacts': 'Xaridorlar uchun kontaktlar',
+  'shop.viewPublic': "Xaridorlar qanday ko'radi",
 }
 
 export default uz

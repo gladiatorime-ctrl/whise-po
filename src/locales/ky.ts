@@ -180,6 +180,19 @@ const ky: Record<Key, string> = {
   'pe.saveErr': 'Сактоодо ката',
   'pe.createBtn': 'Товар түзүү',
   'pe.saveBtn': 'Сактоо',
+
+  'shopPage.products': 'Дүкөндүн товарлары',
+  'shopPage.empty': 'Дүкөндө азырынча товар жок',
+  'shopPage.notFound': 'Дүкөн табылган жок',
+  'sp.statTotal': 'Бардык товар',
+  'sp.statPublished': 'Каталогдо',
+  'sp.statDrafts': 'Черновиктер',
+  'sp.viewShop': 'Дүкөндүн барагы',
+  'sp.inCatalog': 'Каталогдо',
+  'sp.toggleFail': 'Статусту өзгөртүү мүмкүн болбоду',
+  'shop.secMain': 'Негизги',
+  'shop.secContacts': 'Сатып алуучулар үчүн байланыштар',
+  'shop.viewPublic': 'Сатып алуучулар кандай көрөт',
 }
 
 export default ky

@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/hooks/useAuth'
 import { useI18n } from '@/lib/i18n'
 import ProductCard from '@/components/ProductCard'
-import Snow, { isNewYearSeason } from '@/components/Snow'
+import { isNewYearSeason } from '@/components/Snow'
 import { Button } from '@/components/ui/button'
 import type { Product } from '@/types'
 
@@ -53,7 +53,6 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-6 md:pb-10">
       <section className="relative overflow-hidden rounded-3xl bg-primary px-5 py-8 text-primary-foreground md:px-10 md:py-14 [&>*:not(canvas)]:relative">
-        {isNewYearSeason() && <Snow />}
         <p className="mb-2 text-sm font-medium opacity-70">
           {t('home.region')}
           {isNewYearSeason() && <span> · ❄ {t('ny.greeting')}</span>}

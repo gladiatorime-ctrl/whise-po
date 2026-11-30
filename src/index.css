@@ -4,34 +4,55 @@
 
 @layer base {
   :root {
-    --background: 33 100% 97%;
-    --foreground: 0 0% 7%;
+    /* Чёрный сайт, белые карточки */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 7%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 66%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 24%;
+    --ring: 0 0% 80%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 0 0% 80%;
+  }
+
+  /* Внутри белых карточек и всплывающих окон — обычная светлая палитра */
+  .bg-card,
+  .bg-popover {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
     --primary: 0 0% 7%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 33 45% 93%;
+    --secondary: 0 0% 96%;
     --secondary-foreground: 0 0% 7%;
-    --muted: 33 45% 93%;
+    --muted: 0 0% 96%;
     --muted-foreground: 0 0% 42%;
-    --accent: 33 45% 93%;
+    --accent: 0 0% 94%;
     --accent-foreground: 0 0% 7%;
     --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 30 25% 87%;
-    --input: 30 25% 87%;
+    --border: 0 0% 90%;
+    --input: 0 0% 88%;
     --ring: 0 0% 7%;
-    --radius: 0.5rem;
-    --sidebar-background: 33 70% 96%;
-    --sidebar-foreground: 0 0% 7%;
-    --sidebar-primary: 0 0% 7%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 33 45% 93%;
-    --sidebar-accent-foreground: 0 0% 7%;
-    --sidebar-border: 30 25% 87%;
-    --sidebar-ring: 0 0% 7%;
+    color: hsl(var(--foreground));
   }
 
   .dark {
@@ -85,4 +106,18 @@
   input, textarea, select {
     font-size: 16px;
   }
+}
+
+/* Новогоднее: Санта пролетает через экран раз в ~50 секунд */
+@keyframes santa-fly {
+  0% { transform: translateX(-340px); }
+  44% { transform: translateX(calc(100vw + 340px)); }
+  100% { transform: translateX(calc(100vw + 340px)); }
+}
+@keyframes santa-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .santa-fly { display: none; }
 }
