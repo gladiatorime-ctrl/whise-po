@@ -108,7 +108,7 @@ export default function SellerShop() {
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
       <div className="rounded-2xl border bg-card p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFA23E] to-[#F2502B] text-2xl font-bold text-white">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#0A0A0A] text-2xl font-bold text-white">
             {initial}
           </div>
           <div className="min-w-0 flex-1 space-y-1.5">

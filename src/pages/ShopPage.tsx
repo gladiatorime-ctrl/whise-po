@@ -86,7 +86,7 @@ export default function ShopPage() {
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-6 md:pb-10">
       <section className="rounded-3xl border bg-card p-5 md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-center">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-[#FFA23E] to-[#F2502B] text-3xl font-bold text-white">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#0A0A0A] text-3xl font-bold text-white">
             {initial}
           </div>
           <div className="min-w-0 flex-1 space-y-2">
