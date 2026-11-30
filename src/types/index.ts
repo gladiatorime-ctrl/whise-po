@@ -15,6 +15,11 @@ export interface Shop {
   address: string | null
   phone: string | null
   max_url: string | null
+  city: string | null
+  telegram: string | null
+  vk: string | null
+  instagram: string | null
+  website: string | null
   about: string | null
   verified: boolean
   requested: boolean

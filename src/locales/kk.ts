@@ -193,6 +193,13 @@ const kk: Record<Key, string> = {
   'shop.secMain': 'Негізгі',
   'shop.secContacts': 'Сатып алушыларға арналған байланыс',
   'shop.viewPublic': 'Сатып алушылар қалай көреді',
+  'shop.city': 'Қала',
+  'shop.cityPh': 'Мысалы, Астана',
+  'shop.secSocial': 'Әлеуметтік желілер және сайт',
+  'shop.socialHelp': 'Сілтеме немесе @аты көрсетуге болады',
+  'shop.website': 'Сайт',
+  'catalog.city': 'Қала',
+  'catalog.allCities': 'Барлық қалалар',
 }
 
 export default kk

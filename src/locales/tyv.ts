@@ -196,6 +196,13 @@ const tyv: Record<Key, string> = {
   'shop.secMain': 'Кол',
   'shop.secContacts': 'Садыглап алыкчыларга харылзаа',
   'shop.viewPublic': 'Садыглап алыкчылар кандыг көрүрүн',
+  'shop.city': 'Хоорай',
+  'shop.cityPh': 'Чижек: Кызыл',
+  'shop.secSocial': 'Социал сеткилдер болгаш сайт',
+  'shop.socialHelp': 'Ссылканы азы @адын бижип болур',
+  'shop.website': 'Сайт',
+  'catalog.city': 'Хоорай',
+  'catalog.allCities': 'Бүгү хоорайлар',
 }
 
 export default tyv
