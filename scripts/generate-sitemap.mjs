@@ -4,7 +4,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
-const SITE = (process.env.SITE_URL || 'https://www.whicedgt.dpdns.org').replace(/\/$/, '')
+const SITE = (process.env.SITE_URL || 'https://nalichie.shop').replace(/\/$/, '')
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://yyqnyjntbvzhxontepfg.supabase.co'
 const KEY = process.env.VITE_SUPABASE_ANON_KEY || ''
 const DIST = 'dist'

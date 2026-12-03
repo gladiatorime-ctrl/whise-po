@@ -7,4 +7,4 @@ Disallow: /profile
 Disallow: /favorites
 Disallow: /notifications
 
-Sitemap: https://www.whicedgt.dpdns.org/sitemap.xml
+Sitemap: https://nalichie.shop/sitemap.xml
