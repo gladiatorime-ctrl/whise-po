@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import { Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import { useFavoriteIds } from '@/lib/favorites'
 import { useAuth } from '@/hooks/useAuth'
 import { useI18n } from '@/lib/i18n'
 import ProductCard from '@/components/ProductCard'
@@ -40,7 +41,7 @@ export default function Catalog() {
   const { t, tv } = useI18n()
   const [params, setParams] = useSearchParams()
   const [products, setProducts] = useState<Product[]>([])
-  const [favorites, setFavorites] = useState<Set<string>>(new Set())
+  const { favorites, toggleFavorite } = useFavoriteIds()
   const [loading, setLoading] = useState(true)
   const [filtersOpen, setFiltersOpen] = useState(false)
 
@@ -120,25 +121,6 @@ export default function Catalog() {
       setLoading(false)
     })
   }, [q, gender, season, maxPrice, city, user])
-
-  useEffect(() => {
-    if (!user) {
-      setFavorites(new Set())
-      return
-    }
-    supabase.from('favorites').select('product_id').eq('user_id', user.id).then(({ data }) => {
-      setFavorites(new Set((data ?? []).map((f) => f.product_id)))
-    })
-  }, [user, products.length])
-
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-  }
 
   const activeCount = useMemo(
     () =>

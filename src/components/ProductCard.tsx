@@ -3,7 +3,7 @@ import { Heart } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Product } from '@/types'
 import { useAuth } from '@/hooks/useAuth'
-import { supabase } from '@/lib/supabase'
+import { addFavorite, removeFavorite } from '@/lib/favorites'
 import { useI18n } from '@/lib/i18n'
 
 export function formatPrice(price: number) {
@@ -27,18 +27,9 @@ export default function ProductCard({
 
   const toggle = async (e: React.MouseEvent) => {
     e.preventDefault()
-    if (!user) {
-      toast.info(t('product.favLogin'))
-      return
-    }
-    if (isFavorite) {
-      await supabase.from('favorites').delete().eq('user_id', user.id).eq('product_id', product.id)
-      onToggleFavorite(product.id)
-    } else {
-      const { error } = await supabase.from('favorites').insert({ user_id: user.id, product_id: product.id })
-      if (error) toast.error(t('product.favFail'))
-      else onToggleFavorite(product.id)
-    }
+    const ok = isFavorite ? await removeFavorite(user?.id, product.id) : await addFavorite(user?.id, product.id)
+    if (ok) onToggleFavorite(product.id)
+    else toast.error(t('product.favFail'))
   }
 
   return (

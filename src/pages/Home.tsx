@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Search, Store, MessageCircle, MapPin } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
-import { useAuth } from '@/hooks/useAuth'
+import { useFavoriteIds } from '@/lib/favorites'
 import { useI18n } from '@/lib/i18n'
 import ProductCard from '@/components/ProductCard'
 import { isNewYearSeason } from '@/components/Snow'
@@ -11,11 +11,10 @@ import type { Product } from '@/types'
 
 export default function Home() {
   const navigate = useNavigate()
-  const { user } = useAuth()
   const { t } = useI18n()
   const [q, setQ] = useState('')
   const [products, setProducts] = useState<Product[]>([])
-  const [favorites, setFavorites] = useState<Set<string>>(new Set())
+  const { favorites, toggleFavorite } = useFavoriteIds()
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -29,21 +28,6 @@ export default function Home() {
         setLoading(false)
       })
   }, [])
-
-  useEffect(() => {
-    if (!user) return setFavorites(new Set())
-    supabase.from('favorites').select('product_id').eq('user_id', user.id).then(({ data }) =>
-      setFavorites(new Set((data ?? []).map((f) => f.product_id)))
-    )
-  }, [user])
-
-  const toggleFavorite = (id: string) =>
-    setFavorites((prev) => {
-      const n = new Set(prev)
-      if (n.has(id)) n.delete(id)
-      else n.add(id)
-      return n
-    })
 
   const submit = (e: FormEvent) => {
     e.preventDefault()

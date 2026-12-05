@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { Heart, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { supabase } from '@/lib/supabase'
+import { addFavorite, loadFavoriteIds, removeFavorite } from '@/lib/favorites'
 import { useAuth } from '@/hooks/useAuth'
 import { useI18n } from '@/lib/i18n'
 import { formatPrice } from '@/components/ProductCard'
@@ -34,13 +35,8 @@ export default function ProductPage() {
   }, [id])
 
   useEffect(() => {
-    if (!user || !id) return
-    supabase
-      .from('favorites')
-      .select('product_id')
-      .eq('user_id', user.id)
-      .eq('product_id', id)
-      .then(({ data }) => setIsFavorite((data ?? []).length > 0))
+    if (!id) return
+    loadFavoriteIds(user?.id).then((s) => setIsFavorite(s.has(id)))
   }, [user, id])
 
   if (!product) {
@@ -56,18 +52,9 @@ export default function ProductPage() {
   const photos = [...(product.product_photos ?? [])].sort((a, b) => a.position - b.position)
 
   const toggleFavorite = async () => {
-    if (!user) {
-      toast.info(t('product.favLogin'))
-      return
-    }
-    if (isFavorite) {
-      await supabase.from('favorites').delete().eq('user_id', user.id).eq('product_id', product.id)
-      setIsFavorite(false)
-    } else {
-      const { error } = await supabase.from('favorites').insert({ user_id: user.id, product_id: product.id })
-      if (error) toast.error(t('product.favFail'))
-      else setIsFavorite(true)
-    }
+    const ok = isFavorite ? await removeFavorite(user?.id, product.id) : await addFavorite(user?.id, product.id)
+    if (ok) setIsFavorite(!isFavorite)
+    else toast.error(t('product.favFail'))
   }
 
   const sendReport = async () => {

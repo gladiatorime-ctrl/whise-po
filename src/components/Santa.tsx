@@ -11,7 +11,19 @@ export default function Santa() {
       style={{ animation: 'santa-fly 50s linear 4s infinite', transform: 'translateX(-340px)' }}
     >
       <div style={{ animation: 'santa-bob 2.6s ease-in-out infinite' }}>
-        <svg viewBox="0 0 380 150" className="h-auto w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]">
+        <svg viewBox="0 0 380 150" className="h-auto w-full overflow-visible drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]">
+          {/* волшебный след */}
+          {[
+            [-14, 96, 3.2, 0],
+            [-36, 108, 2.4, 0.4],
+            [-58, 92, 3.6, 0.8],
+            [-80, 112, 2.2, 0.2],
+            [-104, 100, 3, 0.6],
+          ].map(([cx, cy, r, d]) => (
+            <circle key={cx} cx={cx} cy={cy} r={r} fill="#fde68a">
+              <animate attributeName="opacity" values="0.15;1;0.15" dur="1.4s" begin={`${d}s`} repeatCount="indefinite" />
+            </circle>
+          ))}
           {/* упряжь */}
           <path d="M178 84 Q215 70 258 80" fill="none" stroke="#fbbf24" strokeWidth="2.5" strokeDasharray="5 4" />
           {/* олень */}
@@ -53,8 +65,11 @@ export default function Santa() {
           <path d="M101 25 Q104 4 128 8 Q142 12 146 24 Q134 14 120 20 Q108 24 101 25Z" fill="#ef4444" />
           <path d="M100 26 Q116 18 132 26 L131 31 Q116 24 101 31Z" fill="#fff" />
           <circle cx="147" cy="25" r="5" fill="#fff" />
-          <path d="M134 66 Q150 66 160 74" fill="none" stroke="#ef4444" strokeWidth="9" strokeLinecap="round" />
-          <circle cx="161" cy="75" r="5" fill="#fff" />
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 134 66;-16 134 66;0 134 66" dur="1.2s" repeatCount="indefinite" />
+            <path d="M134 66 Q150 66 160 74" fill="none" stroke="#ef4444" strokeWidth="9" strokeLinecap="round" />
+            <circle cx="161" cy="75" r="5" fill="#fff" />
+          </g>
         </svg>
       </div>
     </div>

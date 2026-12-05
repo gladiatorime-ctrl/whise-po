@@ -14,6 +14,7 @@ import SellerShop from '@/pages/seller/SellerShop'
 import SellerProducts from '@/pages/seller/SellerProducts'
 import SellerProductEdit from '@/pages/seller/SellerProductEdit'
 import Admin from '@/pages/Admin'
+import Settings from '@/pages/Settings'
 import ShopPage from '@/pages/ShopPage'
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="seller/products" element={<SellerProducts />} />
           <Route path="seller/products/:id" element={<SellerProductEdit />} />
           <Route path="shop/:id" element={<ShopPage />} />
+          <Route path="settings" element={<Settings />} />
           <Route path="admin" element={<Admin />} />
           <Route path="*" element={<Home />} />
         </Route>

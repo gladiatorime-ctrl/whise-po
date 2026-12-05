@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
-import { useAuth } from '@/hooks/useAuth'
 import { useI18n } from '@/lib/i18n'
 import { supabase } from '@/lib/supabase'
+import { useFavoriteIds } from '@/lib/favorites'
 import ProductCard from '@/components/ProductCard'
 import { Button } from '@/components/ui/button'
 import SocialLinks from '@/components/SocialLinks'
@@ -12,11 +12,10 @@ import type { Product, Shop } from '@/types'
 /** Публичная страница магазина: визитка и все опубликованные товары. */
 export default function ShopPage() {
   const { id } = useParams()
-  const { user } = useAuth()
   const { t } = useI18n()
   const [shop, setShop] = useState<Shop | null>(null)
   const [products, setProducts] = useState<Product[]>([])
-  const [favorites, setFavorites] = useState<Set<string>>(new Set())
+  const { favorites, toggleFavorite } = useFavoriteIds()
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -40,27 +39,6 @@ export default function ShopPage() {
   useEffect(() => {
     if (shop) document.title = `${shop.name} — Nalichie`
   }, [shop])
-
-  useEffect(() => {
-    if (!user) {
-      setFavorites(new Set())
-      return
-    }
-    supabase
-      .from('favorites')
-      .select('product_id')
-      .eq('user_id', user.id)
-      .then(({ data }) => setFavorites(new Set((data ?? []).map((f) => f.product_id))))
-  }, [user, products.length])
-
-  const toggleFavorite = (pid: string) => {
-    setFavorites((prev) => {
-      const next = new Set(prev)
-      if (next.has(pid)) next.delete(pid)
-      else next.add(pid)
-      return next
-    })
-  }
 
   if (loading) {
     return <div className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">{t('common.loading')}</div>

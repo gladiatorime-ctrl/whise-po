@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
-import { Bell, Check, ChevronDown, Heart, LayoutGrid, LogOut, Shield, Store, UserRound } from 'lucide-react'
+import { Bell, Check, ChevronDown, Heart, LayoutGrid, LogOut, Settings, Shield, Store, UserRound } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import { LANGS, useI18n } from '@/lib/i18n'
@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button'
 import Flag from '@/components/Flag'
 import Snow, { isNewYearSeason } from '@/components/Snow'
 import Santa from '@/components/Santa'
+import { syncLocalFavorites } from '@/lib/favorites'
+import { useDecorEnabled } from '@/lib/prefs'
 
 function LangSwitch() {
   const { lang, setLang, t } = useI18n()
@@ -81,6 +83,12 @@ export default function Layout() {
   const navigate = useNavigate()
   const [profileOpen, setProfileOpen] = useState(false)
   const [unread, setUnread] = useState(0)
+  const decor = useDecorEnabled()
+
+  // Избранное гостя переезжает в аккаунт после входа
+  useEffect(() => {
+    if (user) syncLocalFavorites(user.id)
+  }, [user])
 
   useEffect(() => {
     if (!user) {
@@ -108,16 +116,14 @@ export default function Layout() {
       <NavLink to="/catalog" className={navCls}>
         {t('nav.catalog')}
       </NavLink>
+      <NavLink to="/favorites" className={navCls}>
+        {t('nav.favorites')}
+      </NavLink>
       {user && (
-        <>
-          <NavLink to="/favorites" className={navCls}>
-            {t('nav.favorites')}
-          </NavLink>
-          <NavLink to="/notifications" className={navCls}>
-            {t('nav.notifications')}
-            {unread > 0 && <span className="ml-1 font-semibold text-primary">({unread})</span>}
-          </NavLink>
-        </>
+        <NavLink to="/notifications" className={navCls}>
+          {t('nav.notifications')}
+          {unread > 0 && <span className="ml-1 font-semibold text-primary">({unread})</span>}
+        </NavLink>
       )}
       {isAdmin && (
         <NavLink to="/admin" className={navCls}>
@@ -129,9 +135,9 @@ export default function Layout() {
 
   const tabs = [
     { to: '/catalog', label: t('nav.catalog'), icon: LayoutGrid },
+    { to: '/favorites', label: t('nav.favorites'), icon: Heart },
     ...(user
       ? [
-          { to: '/favorites', label: t('nav.favorites'), icon: Heart },
           { to: '/notifications', label: t('nav.events'), icon: Bell, badge: unread },
           ...(isAdmin
             ? [{ to: '/admin', label: t('nav.admin'), icon: Shield }]
@@ -143,7 +149,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      {isNewYearSeason() && (
+      {isNewYearSeason() && decor && (
         <>
           <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[5]">
             <Snow />
@@ -246,6 +252,9 @@ export default function Layout() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground">
           <span className="font-display text-base font-semibold text-foreground">Nalichie</span>
           <span>{t('footer.tagline')}</span>
+          <Link to="/settings" className="inline-flex items-center gap-1.5 hover:text-foreground">
+            <Settings className="h-4 w-4" /> {t('nav.settings')}
+          </Link>
         </div>
       </footer>
 
