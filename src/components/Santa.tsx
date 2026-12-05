@@ -1,14 +1,59 @@
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
+
 /**
- * Санта на санях с оленем раз в ~50 секунд пролетает через экран слева направо.
- * Показывается только в новогодний сезон (см. isNewYearSeason) и отключается при
- * prefers-reduced-motion. Не перехватывает клики.
+ * Санта на санях один раз пролетает через экран — только на главной странице
+ * и не чаще одного раза в 6 часов на устройстве. Показывается в новогодний сезон
+ * (см. isNewYearSeason), отключается в настройках и при prefers-reduced-motion.
+ * Не перехватывает клики.
  */
+const KEY = 'nalichie.santa'
+const COOLDOWN_MS = 6 * 60 * 60 * 1000
+const DELAY_MS = 5000
+
+function canFly(): boolean {
+  try {
+    const last = Number(localStorage.getItem(KEY) ?? 0)
+    return !last || Date.now() - last > COOLDOWN_MS
+  } catch {
+    return true
+  }
+}
+
+function markFlown() {
+  try {
+    localStorage.setItem(KEY, String(Date.now()))
+  } catch {
+    /* хранилище недоступно */
+  }
+}
+
 export default function Santa() {
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
+  const [flying, setFlying] = useState(false)
+
+  useEffect(() => {
+    if (!onHome) {
+      setFlying(false)
+      return
+    }
+    if (!canFly()) return
+    const id = window.setTimeout(() => {
+      markFlown()
+      setFlying(true)
+    }, DELAY_MS)
+    return () => window.clearTimeout(id)
+  }, [onHome])
+
+  if (!onHome || !flying) return null
+
   return (
     <div
       aria-hidden="true"
       className="santa-fly pointer-events-none fixed left-0 top-24 z-20 w-[300px] md:top-28 md:w-[380px]"
-      style={{ animation: 'santa-fly 50s linear 4s infinite', transform: 'translateX(-340px)' }}
+      style={{ animation: 'santa-pass 18s linear 0s 1 both', transform: 'translateX(-340px)' }}
+      onAnimationEnd={() => setFlying(false)}
     >
       <div style={{ animation: 'santa-bob 2.6s ease-in-out infinite' }}>
         <svg viewBox="0 0 380 150" className="h-auto w-full overflow-visible drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]">
